@@ -1,177 +1,111 @@
-<div align="center">
+# Abdulmuiz Sulaiman
 
-# 🚀 AI Engineer | Infrastructure Engineer | Platform Engineer | Systems Builder
+### AI Automation Engineer · Python · API Integrations · Backend
 
-[![Shipping](https://img.shields.io/badge/Status-Building%20Production%20Systems-success?style=flat-square&logo=aws)](https://github.com/Devzane)
-[![Contact](https://img.shields.io/badge/Contact-Open%20to%20Opportunities-orange?style=flat-square&logo=gmail)](mailto:sulaimanabdulmuheez@gmail.com)
+I build Python automations that connect language models, APIs and business tools, so that repetitive work gets handled and people can get on with the work that needs them.
 
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+📍 Lagos, Nigeria · 🌍 Open to remote and international opportunities
 
-</div>
+[![Email](https://img.shields.io/badge/Email-Get_in_touch-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:sulaimanabdulmuheez@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square)](https://www.linkedin.com/in/abdulmuiz-sulaiman/)
 
 ---
 
-## 👨‍💻 Who I Am
+## Focus areas
 
-I build the infrastructure that keeps AI systems running in production. **Former AI automation agency founder** who got hands-on with every deployment failure, scaling bottleneck, and customer outage—then rebuilt everything to never break again.
+- **AI workflows and assistants:** agents, conversational AI and LLM-powered business processes
+- **Backend automation:** FastAPI services, webhooks and third-party API integrations
+- **Deployment:** Docker, AWS and Nginx, to get applications running and keep them maintainable
 
-Now I specialize in **code-first cloud architecture**: Terraform for immutable infrastructure, Docker for consistent environments, and CI/CD pipelines that ship features without human intervention.
-
-I bring a **founder's bias for action** to infrastructure teams—I don't wait for permission to fix what's broken.
-
-**Background:** Mechatronics Engineering (hardware + software systems) | Production Infrastructure Operator
+**How I approach a problem:** understand it first, find the repetitive or inefficient step, then build the simplest solution that works. Automation should take the predictable work, leaving people the judgment, creativity and human interaction.
 
 ---
 
-## ⚡ What I Build
+## Featured project
 
-### 🔧 **Production-Grade Infrastructure**
-Not tutorial code—these systems serve real users and handle real traffic:
+### 📞 [Agency Bot: AI-powered missed-call and lead capture](https://github.com/Devzane/Missed-call-text-back-bot)
 
-- **Containerized microservices** with zero-downtime deployments (rolling updates, health checks, graceful shutdowns)
-- **Immutable infrastructure** via Terraform (VPC, subnets, IAM, security groups—entire environments in version control)
-- **Automated CI/CD pipelines** with quality gates (tests must pass before artifacts touch production)
-- **Cloud-to-edge deployments** using AWS IoT for OTA model updates on physical hardware
+**Problem:** A service business can lose an inquiry when nobody is available to answer it.
 
-### 💼 **Business Impact Focus**
-I optimize for what matters:
-- **Deployment velocity** (45min manual → 8min automated)
-- **Cost efficiency** (serverless Fargate vs. overprovisioned EC2)
-- **Reliability** (zero customer-facing outages post-pipeline)
-- **Developer velocity** (infrastructure that unblocks teams, not slows them)
-
----
-
-## 🏗️ Featured Projects
-
-### 🔥 AI Dispatcher with Automated Deployment Pipeline
-**Problem:** Manual deployments breaking production, environment drift causing mysterious bugs, 45+ minute deploy cycles blocking feature releases.
-
-**Solution:** Full DevOps pipeline from code push to live production.
+**Solution:** An assistant that takes the customer's message, uses Google Gemini to interpret it and reply, records the lead and notifies the business owner.
 
 ```mermaid
-graph LR
-    A[Code Push] -->|Triggers| B[GitHub Actions]
-    B -->|Pytest Suite| C{Tests Pass?}
-    C -->|✅ Yes| D[Build Docker Image]
-    C -->|❌ No| E[Block & Alert]
-    D -->|Push| F[AWS ECR]
-    F -->|Pull| G[ECS Fargate]
-    G -->|Rolling Update| H[Application Load Balancer]
-    H -->|Route Traffic| I[FastAPI + Gemini API]
-
-    style B fill:#2088FF,color:#fff
-    style G fill:#FF9900,color:#fff
-    style I fill:#00D084,color:#fff
+flowchart LR
+    C([Customer SMS]) --> T[Twilio webhook] --> A[FastAPI service]
+    A <--> G[Google Gemini]
+    A --> D[(SQLite)]
+    A --> S[Google Sheets]
+    A --> O([Owner notification])
 ```
 
-**Results:**
-- ⚡ **82% faster deployments** (45min → 8min)
-- 🛡️ **Zero downtime** since automation (graceful container draining)
-- 🧪 **Automated quality gates** prevent broken code from reaching customers
-- 💰 **Cost savings** via Fargate autoscaling (pay only for active requests)
+**What it does**
 
-**Stack:** Python · FastAPI · Docker · GitHub Actions (OIDC) · AWS ECS Fargate · ECR · Terraform
+- Handles inbound SMS through Twilio webhooks
+- Interprets customer messages and generates responses with Gemini
+- Extracts lead details and stores them in SQLite
+- Syncs to Google Sheets and notifies the business owner
+- Packaged with Docker and deployed on Render
 
-🔗 **[View Architecture Code →](https://github.com/Devzane/REPO_NAME)** 
+**Status:** SMS functionality has been tested. Voice interaction (Twilio and speech processing) is experimental and still being evaluated, partly because of international telephony costs and limitations.
 
----
-
-### ☁️ Modular Cloud Infrastructure (Terraform)
-**Fully declarative AWS environments** for ML workloads—provision prod-ready infrastructure in 8 minutes.
-
-**Key Features:**
-- **Multi-AZ high availability** (public/private subnet isolation)
-- **Security-first design** (least-privilege IAM, security groups, no public EC2)
-- **100% reproducible** (destroy and recreate entire stack with `terraform apply`)
-- **Modular components** (swap load balancers, databases, compute without touching root config)
-
-**Why It Matters:** No more "works on my machine." Dev, staging, prod are identical except for scaling parameters.
-
-🔗 **[View Code →](https://github.com/Devzane/REPO_NAME)**
+`Python` `FastAPI` `Twilio` `Google Gemini` `SQLite` `SQLAlchemy` `Google Sheets API` `Docker` `Render`
 
 ---
 
-### 🤖 Edge MLOps (Cloud-to-Hardware Pipeline)
-**Challenge:** Computer vision models trained in the cloud need to run on edge hardware—manual updates take weeks.
+## Collaborative engineering
 
-**Solution:** AWS IoT Greengrass pipeline for over-the-air model deployment.
+### 🚨 UrgenQ: emergency help-finder platform
 
-**Impact:** **2 weeks → 2 hours** for model updates (93% faster iteration)
+A team project built during the **IOTB TECH Fellowship**. **My responsibility was deployment and infrastructure**; other parts of the platform were my teammates' work.
 
-**Stack:** AWS IoT Greengrass · Docker · Python · PyTorch · Edge Hardware Integration
+**My contributions**
 
----
+- Set up Docker-based deployment, with scripts to automate it
+- Configured Nginx and HTTPS, and the AWS deployment
+- Managed secure configuration with AWS Systems Manager Parameter Store
+- Troubleshot Nginx and Let's Encrypt certificate issues
 
-## 💻 Technical Skills
+**Result:** Estimated deployment time reduced from **20–30 minutes to 4–6 minutes**.
 
-<table>
-<tr>
-<td valign="top" width="50%">
+`Docker` `AWS` `Nginx` `Let's Encrypt` `Python` `AWS Systems Manager`
 
-### Cloud & Infrastructure
-- **AWS:** ECS, Fargate, ECR, VPC, IAM, S3, IoT Greengrass, CloudWatch
-- **IaC:** Terraform (modules, state management, workspaces)
-- **Networking:** VPC design, subnets, security groups, load balancers
-- **Linux:** Bash scripting, systemd, container runtimes
-
-</td>
-<td valign="top" width="50%">
-
-### DevOps & Development
-- **Containers:** Docker (multi-stage builds, optimization)
-- **CI/CD:** GitHub Actions (OIDC, secrets, matrix builds)
-- **Backend:** Python, FastAPI, Pydantic, async/await
-- **Testing:** Pytest, unit tests, integration tests
-- **Version Control:** Git, trunk-based development
-
-</td>
-</tr>
-</table>
-
-**Currently Expanding:** Kubernetes, monitoring/observability (Prometheus/Grafana), infrastructure cost optimization
+<!-- TODO: Add the UrgenQ repository or demo link here, if you have permission to share it. -->
 
 ---
 
-## 🎓 Continuous Learning
+## Technical skills
 
-- 🎯 **Building Cloud Computing Solutions at Scale** (Duke University - Noah Gift)
-- 🤖 **Machine Learning Engineering for Production (MLOps Specialization)** (DeepLearning.AI)
-- 🔧 **Hands-on:** Shipping side projects to production every month
-
----
-
-## 📊 GitHub Activity
-
-<div align="center">
-
-[![GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=Devzane&theme=dark)](https://git.io/streak-stats)
- [![GitHub Stats](https://github-readme-stats.vercel.app/api?username=Devzane&show_icons=true&theme=dark&count_private=true&hide=contribs)](https://github.com/Devzane)
-
-</div>
+| Area | Tools and skills |
+| :--- | :--- |
+| **Programming** | Python |
+| **AI integration** | Google Gemini, LLM APIs, prompt engineering |
+| **Automation** | Python scripting, workflow automation, API integrations |
+| **Backend** | FastAPI, SQLAlchemy |
+| **Database** | SQLite |
+| **Communication APIs** | Twilio |
+| **Cloud and infrastructure** | AWS, AWS Systems Manager, Nginx |
+| **Containers and deployment** | Docker, Render |
+| **Version control** | Git, GitHub |
 
 ---
 
-## 📬 Let's Connect
+## Background
 
-**Open to:** Cloud Engineering · DevOps · Platform Engineering · MLOps · Backend Infrastructure roles  
-**Location:** Remote · Based in Lagos, Nigeria  
-**Work Style:** High-agency builder who ships fast and debugs faster
+- 🎓 Mechatronics Engineering student at **Bayero University Kano**, Nigeria
+- 🧠 Practical machine-learning projects, including image classification and a breast cancer classification model
+- ⚙️ Interested in how hardware, software, automation and intelligent systems work together
 
-📧 **Email:** [sulaimanabdulmuheez@gmail.com](mailto:sulaimanabdulmuheez@gmail.com)  
-💼 **LinkedIn:** [linkedin.com/in/abdulmuiz-sulaiman](https://www.linkedin.com/in/abdulmuiz-sulaiman/)
+<!-- TODO: Link the image classification and breast cancer classification repositories in the list above. -->
 
 ---
 
-<div align="center">
+## Open to opportunities
 
-### 💡 *"Infrastructure should be boring. Deployments should be exciting."*
+I'm looking for **remote and international** work:
 
-[![Profile Views](https://komarev.com/ghpvc/?username=Devzane&color=blue&style=flat-square)](https://github.com/Devzane)
+- **Internships and junior roles:** AI Automation Engineering, Backend Engineering
+- **Python automation:** developer roles
+- **AI development:** AI workflow and agent work
+- **Freelance and collaboration:** automation gigs and technical projects
 
-</div>
+Have a repetitive process that should be automated, or a team that could use a junior automation engineer? **[Email me](mailto:sulaimanabdulmuheez@gmail.com)** or **[connect on LinkedIn](https://www.linkedin.com/in/abdulmuiz-sulaiman/)**.
