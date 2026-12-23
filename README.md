@@ -121,6 +121,7 @@ Why speed matters: firms that contacted a lead within an hour were about **7× m
 
 - **Cut release time from 20–30 minutes to 4–6 minutes** (*est.* from our own deploys) on UrgenQ, a team project where I owned deployment, by scripting Docker releases on AWS.
 - **Cut undoing a bad release to one command** on the [ZeetaFin platform](https://github.com/Devzane/zeetafin-platform), by tagging every version and scripting the rollback on AWS.
+- **Cut the estimated cloud bill by 85%** (*est.* $296 to $44 a month at list prices, against a standard AWS setup), also on ZeetaFin, by running the app on one secured server instead of several managed services.
 
 ## Why you can trust me with your business
 
